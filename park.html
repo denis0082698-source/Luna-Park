@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090511">
+    <meta name="description" content="Парк Наталка в Киеве: описание, аттракционы на фото и маршрут по адресу Оболонская набережная, 9.">
+    <title>Парк Наталка — аттракционы, фото и маршрут</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400&family=Oswald:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="park-page">
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <header class="site-header">
+        <a class="wordmark reveal reveal--brand" href="index.html#top" aria-label="Парк Наталка — на главную">
+        <span class="wordmark__name">ПАРК<br>НАТАЛКА</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__label">Меню</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a class="reveal reveal--nav-1" href="index.html#top">Главная</a>
+        <a class="reveal reveal--nav-2" href="#top" aria-current="page">О парке</a>
+        <a class="reveal reveal--nav-3" href="index.html#gallery">Фотографии</a>
+        <a class="reveal reveal--nav-3" href="#attractions">Аттракционы</a>
+        <a class="reveal reveal--nav-3" href="#route">Как добраться</a>
+        <a class="nav-cta reveal reveal--nav-cta" href="index.html#gallery">
+          Смотреть фото
+          <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero park-hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__fireworks" aria-hidden="true">
+          <span class="firework firework--one"></span>
+          <span class="firework firework--two"></span>
+          <span class="firework firework--three"></span>
+        </div>
+        <figure class="hero__photo reveal reveal--photo">
+          <img src="assets/park-night.jpg" alt="Ночной парк с колесом обозрения, американскими горками и ярмарочными огнями" width="675" height="1200" fetchpriority="high">
+          <figcaption>Ночной вид на парк</figcaption>
+        </figure>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__word hero__word--first reveal reveal--title-1">Парк</span>
+          <span class="hero__word hero__word--second reveal reveal--title-2">в кадре</span>
+        </h1>
+        <div class="hero__copy">
+          <p class="hero__eyebrow reveal reveal--eyebrow">ПАРК НАТАЛКА / КИЕВ</p>
+          <p class="hero__lead reveal reveal--lead">Ночной снимок раскрывает парк через свет, высоту и силуэты аттракционов.</p>
+          <div class="hero__actions reveal reveal--action">
+            <a class="button button--solid" href="#attractions">
+              <span class="button__fill" aria-hidden="true"></span>
+              <span class="button__label">Смотреть аттракционы</span>
+              <svg class="button__icon" aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
+            </a>
+            <p class="hero__note">Только то, что видно на фото.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="park-intro section-pad" id="about" aria-labelledby="about-title">
+        <div class="park-intro__meta reveal">
+          <span class="section-number">01 / 04</span>
+          <p class="eyebrow">ОБЩЕЕ ВПЕЧАТЛЕНИЕ</p>
+        </div>
+        <div class="park-intro__content">
+          <h2 class="reveal reveal--gallery-title" id="about-title">Вечерний парк<br><em>на одном снимке.</em></h2>
+          <p class="park-intro__text reveal reveal--gallery-intro">В центре кадра — светящееся колесо обозрения. Перед ним проходят петли горок, а внизу видны ярмарочные огни и дорожки с посетителями. Так фотография собирает разные масштабы парка в одну панораму.</p>
+          <figure class="park-intro__image reveal">
+            <img src="assets/park-night.jpg" alt="Панорама парка сверху: аттракционы, ярмарка и освещённые дорожки" width="675" height="1200" loading="lazy" decoding="async">
+            <figcaption><span>Панорама ночного парка</span><span>Исходная фотография проекта</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="park-stories section-pad" id="stories" aria-labelledby="stories-title">
+        <div class="park-stories__head">
+          <div class="park-stories__meta reveal">
+            <span class="section-number">02 / 04</span>
+            <p class="eyebrow">ИСТОРИИ КАДРА</p>
+          </div>
+          <div>
+            <h2 class="reveal reveal--gallery-title" id="stories-title">Три детали.<br><em>Один вечер.</em></h2>
+            <p class="park-stories__intro reveal reveal--gallery-intro">Это короткие зарисовки по фотографии, а не историческая хроника или реальные рассказы посетителей.</p>
+          </div>
+        </div>
+        <div class="story-grid">
+          <article class="story reveal reveal--gallery-1">
+            <figure class="story__image"><img src="assets/wheel-detail.jpg" alt="Яркие спицы колеса обозрения на тёмном небе" loading="lazy" decoding="async"></figure>
+            <p class="story__index">01 / ВЫСОТА</p>
+            <h3>Световой ориентир</h3>
+            <p class="story__text">Колесо поднимается над ярмаркой и сразу собирает взгляд в центре панорамы.</p>
+          </article>
+          <article class="story reveal reveal--gallery-2">
+            <figure class="story__image"><img src="assets/coaster-detail.jpg" alt="Светящиеся петли американских горок на переднем плане" loading="lazy" decoding="async"></figure>
+            <p class="story__index">02 / ДВИЖЕНИЕ</p>
+            <h3>Линия горок</h3>
+            <p class="story__text">Переплетение рельсов проходит перед колесом и задаёт снимку самый быстрый ритм.</p>
+          </article>
+          <article class="story reveal reveal--gallery-3">
+            <figure class="story__image"><img src="assets/fair-lights.jpg" alt="Ярмарочные павильоны, огни и люди на дорожках" loading="lazy" decoding="async"></figure>
+            <p class="story__index">03 / ЯРМАРКА</p>
+            <h3>Огни внизу</h3>
+            <p class="story__text">Под аттракционами видны освещённые павильоны и поток людей — жизнь парка в мелких деталях.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="park-rides section-pad" id="attractions" aria-labelledby="rides-title">
+        <div class="park-rides__head">
+          <div class="park-rides__meta reveal">
+            <span class="section-number">03 / 04</span>
+            <p class="eyebrow">ПО ФОТОГРАФИИ</p>
+          </div>
+          <div>
+            <h2 class="reveal reveal--gallery-title" id="rides-title">Аттракционы<br><em>в кадре.</em></h2>
+            <p class="park-rides__intro reveal reveal--gallery-intro">На снимке можно уверенно различить три типа аттракционов. Их официальные названия и правила работы в материалах проекта не указаны.</p>
+          </div>
+        </div>
+        <ol class="ride-list">
+          <li class="ride-row reveal reveal--gallery-1">
+            <span class="ride-row__number">01</span>
+            <h3>Колесо обозрения</h3>
+            <p>Крупный круг с разноцветной подсветкой в центре ночного вида.</p>
+          </li>
+          <li class="ride-row reveal reveal--gallery-2">
+            <span class="ride-row__number">02</span>
+            <h3>Американские горки</h3>
+            <p>Рельсы и петли проходят перед колесом обозрения.</p>
+          </li>
+          <li class="ride-row reveal reveal--gallery-3">
+            <span class="ride-row__number">03</span>
+            <h3>Башенный аттракцион</h3>
+            <p>Высокая вертикальная конструкция видна в левой части фотографии; точный тип не подтверждён.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="park-route section-pad" id="route" aria-labelledby="route-title">
+        <div class="park-route__copy reveal reveal--visit-title">
+          <span class="section-number">04 / 04</span>
+          <p class="eyebrow">МАРШРУТ</p>
+          <h2 id="route-title">Как добраться<br><em>до парка.</em></h2>
+          <p class="park-route__text">Парк Наталка находится по адресу: Киев, Оболонская набережная, 9. Часы работы и условия посещения уточняйте перед поездкой.</p>
+        </div>
+        <div class="route-map reveal reveal--visit-note" role="group" aria-label="Карта парка Наталка в Google Maps, Киев">
+          <iframe class="route-map__frame" title="Парк Наталка на Google Maps" src="https://maps.google.com/maps?q=Park+Natalka%2C+Obolonska+Naberezhna%2C+9%2C+Kyiv%2C+Ukraine&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="route-map__caption">
+            <svg class="route-map__pin" aria-hidden="true" viewBox="0 0 48 48" focusable="false"><path d="M24 43s15-14.6 15-26a15 15 0 1 0-30 0c0 11.4 15 26 15 26Z" /><circle cx="24" cy="17" r="5" /></svg>
+            <div>
+              <p class="route-map__label">GOOGLE MAPS / ПАРК НАТАЛКА</p>
+              <p class="route-map__message">Киев, Оболонская набережная, 9</p>
+              <a class="route-map__link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Park%20Natalka%2C%20Obolonska%20Naberezhna%2C%209%2C%20Kyiv%2C%20Ukraine" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark wordmark--footer" href="index.html#top" aria-label="На главную">
+        <span class="wordmark__name">ПАРК<br>НАТАЛКА</span>
+      </a>
+      <p>Описание основано на фотографии проекта.</p>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="index.html#gallery">Фото парка</a>
+        <a class="footer-top" href="#top">Наверх</a>
+      </nav>
+    </footer>
+  </body>
+</html>
