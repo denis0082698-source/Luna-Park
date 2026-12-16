@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090511">
+    <meta name="description" content="Выберите взрослые и детские билеты в парк Наталка, укажите дату посещения и номер телефона.">
+    <title>Билеты — Парк Наталка</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="booking-page">
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <header class="site-header">
+      <a class="wordmark reveal reveal--brand" href="index.html#top" aria-label="Парк Наталка — на главную">
+        <span class="wordmark__name">ПАРК<br>НАТАЛКА</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__label">Меню</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a class="reveal reveal--nav-1" href="index.html#top">Главная</a>
+        <a class="reveal reveal--nav-2" href="park.html">О парке</a>
+        <a class="reveal reveal--nav-2" href="park.html#attractions">Аттракционы</a>
+        <a class="reveal reveal--nav-3" href="planner.html">План дня</a>
+        <a class="reveal reveal--nav-3" href="#booking-form" aria-current="page">Билеты</a>
+        <a class="nav-cta reveal reveal--nav-cta" href="#booking-form">
+          Выбрать билеты
+          <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="booking-intro" aria-labelledby="booking-page-title">
+        <div class="booking-intro__glow" aria-hidden="true"></div>
+        <div class="booking-intro__content">
+          <p class="eyebrow reveal reveal--eyebrow">ПАРК НАТАЛКА / КИЕВ</p>
+          <h1 class="reveal reveal--title-1" id="booking-page-title">Выберите билеты<br><em>на свой день.</em></h1>
+          <p class="booking-intro__lead reveal reveal--lead">Укажите дату, количество взрослых и детей — сумма обновится автоматически.</p>
+          <div class="booking-intro__prices reveal reveal--action" aria-label="Стоимость билетов">
+            <span><strong>300 ₴</strong> взрослый</span>
+            <span><strong>180 ₴</strong> детский до 12 лет</span>
+          </div>
+          <p class="booking-demo-note reveal reveal--action"><span aria-hidden="true"></span> Демо-форма · без оплаты</p>
+        </div>
+      </section>
+
+      <section class="ticket-booking section-pad" id="booking-form" aria-labelledby="booking-title">
+        <div class="ticket-booking__heading reveal reveal--gallery-title">
+          <div>
+            <p class="eyebrow">ВАШ ВИЗИТ</p>
+            <h2 id="booking-title">Соберите<br><em>свою компанию.</em></h2>
+          </div>
+          <p>Выберите дату и билеты. Это демонстрация бронирования: реальные билеты не оформляются.</p>
+        </div>
+
+        <form class="ticket-booking__layout" data-ticket-booking>
+          <div class="ticket-form reveal reveal--gallery-1">
+            <div class="ticket-form__field ticket-form__date">
+              <label for="visit-date">Дата посещения</label>
+              <input id="visit-date" name="visit-date" type="date" required aria-describedby="date-help">
+              <span class="field-help" id="date-help">Выберите день поездки.</span>
+            </div>
+
+            <fieldset class="ticket-form__tickets">
+              <legend>Количество билетов</legend>
+              <div class="ticket-option">
+                <div class="ticket-option__details">
+                  <label for="adult-count">Взрослый</label>
+                  <span>13 лет и старше</span>
+                </div>
+                <p class="ticket-option__price">300 <span>₴ / билет</span></p>
+                <div class="ticket-quantity" aria-label="Количество взрослых билетов">
+                  <button type="button" data-quantity-target="adult-count" data-delta="-1" aria-label="Уменьшить количество взрослых билетов">−</button>
+                  <input id="adult-count" name="adults" type="number" min="0" step="1" value="1" inputmode="numeric" aria-describedby="quantity-help">
+                  <button type="button" data-quantity-target="adult-count" data-delta="1" aria-label="Увеличить количество взрослых билетов">+</button>
+                </div>
+              </div>
+              <div class="ticket-option">
+                <div class="ticket-option__details">
+                  <label for="child-count">Детский</label>
+                  <span>До 12 лет включительно</span>
+                </div>
+                <p class="ticket-option__price">180 <span>₴ / билет</span></p>
+                <div class="ticket-quantity" aria-label="Количество детских билетов">
+                  <button type="button" data-quantity-target="child-count" data-delta="-1" aria-label="Уменьшить количество детских билетов">−</button>
+                  <input id="child-count" name="children" type="number" min="0" step="1" value="0" inputmode="numeric" aria-describedby="quantity-help">
+                  <button type="button" data-quantity-target="child-count" data-delta="1" aria-label="Увеличить количество детских билетов">+</button>
+                </div>
+              </div>
+              <span class="field-help" id="quantity-help">Измените количество кнопками или укажите число.</span>
+            </fieldset>
+
+            <div class="ticket-form__field ticket-form__phone">
+              <label for="phone-number">Номер телефона</label>
+              <input id="phone-number" name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="7" maxlength="20" placeholder="+380 00 000 00 00" required aria-describedby="phone-help">
+              <span class="field-help" id="phone-help">Номер нужен только для демонстрации подтверждения. Он никуда не отправляется.</span>
+            </div>
+          </div>
+
+          <aside class="ticket-summary reveal reveal--gallery-2" aria-labelledby="summary-title">
+            <p class="ticket-summary__eyebrow">ВАШ ЗАКАЗ</p>
+            <h3 id="summary-title">Билеты в парк</h3>
+            <p class="ticket-summary__date" data-summary-date>Выберите дату посещения</p>
+            <div class="ticket-summary__lines" aria-live="polite" aria-atomic="true">
+              <p class="ticket-summary__line" data-summary-adults><span>Взрослые · <span data-adult-count-summary>1</span></span><strong data-adult-sum>300 ₴</strong></p>
+              <p class="ticket-summary__line" data-summary-children hidden><span>Детские · <span data-child-count-summary>0</span></span><strong data-child-sum>0 ₴</strong></p>
+            </div>
+            <div class="ticket-summary__total">
+              <span>Итого</span>
+              <output id="ticket-total" for="adult-count child-count" aria-live="polite">300 ₴</output>
+            </div>
+            <p class="ticket-summary__count" data-ticket-count>1 билет</p>
+            <button class="button button--solid ticket-summary__submit" type="button" data-confirm-booking>
+              <span class="button__fill" aria-hidden="true"></span>
+              <span class="button__label">Подтвердить демо-бронь</span>
+              <svg class="button__icon" aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
+            </button>
+            <p class="ticket-summary__note">Оплата не требуется. Настоящая бронь не создаётся.</p>
+          </aside>
+        </form>
+        <noscript><p class="booking-noscript">Для расчёта суммы и демо-подтверждения включите JavaScript в браузере.</p></noscript>
+      </section>
+
+      <section class="booking-route section-pad" aria-label="Адрес парка">
+        <p>Парк Наталка · Киев, Оболонская набережная, 9</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Park%20Natalka%2C%20Obolonska%20Naberezhna%2C%209%2C%20Kyiv%2C%20Ukraine" target="_blank" rel="noopener noreferrer">Как добраться <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark wordmark--footer" href="index.html#top" aria-label="На главную">
+        <span class="wordmark__name">ПАРК<br>НАТАЛКА</span>
+      </a>
+      <p>Демо-страница выбора билетов.</p>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="park.html">О парке</a>
+        <a href="index.html#gallery">Фото парка</a>
+        <a href="planner.html">План дня</a>
+        <a class="footer-top" href="#booking-form">К билетам</a>
+      </nav>
+    </footer>
+
+    <dialog class="booking-confirmation" data-booking-confirmation aria-labelledby="confirmation-title">
+      <button class="booking-confirmation__close" type="button" data-close-booking aria-label="Закрыть подтверждение">×</button>
+      <span class="booking-confirmation__mark" aria-hidden="true">✓</span>
+      <p class="eyebrow">ДЕМО-ПОДТВЕРЖДЕНИЕ</p>
+      <h2 id="confirmation-title">План готов<br><em>к поездке.</em></h2>
+      <p class="booking-confirmation__date" data-confirmation-date></p>
+      <p class="booking-confirmation__tickets" data-confirmation-tickets></p>
+      <p class="booking-confirmation__total">Итого <strong data-confirmation-total></strong></p>
+      <p class="booking-confirmation__note">Это только демонстрация: данные не отправлены, реальные билеты не забронированы.</p>
+      <button class="button button--outline booking-confirmation__done" type="button" data-close-booking>
+        <span class="button__fill" aria-hidden="true"></span>
+        <span class="button__label">Вернуться к странице</span>
+      </button>
+    </dialog>
+  </body>
+</html>

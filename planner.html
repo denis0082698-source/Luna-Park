@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090511">
+    <meta name="description" content="Соберите план дня в парке с учётом числа гостей, их возраста, продолжительности визита, уровня экстрима и перерывов.">
+    <title>Конструктор дня — Парк Наталка</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="planner-page">
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <header class="site-header">
+      <a class="wordmark reveal reveal--brand" href="index.html#top" aria-label="Парк Наталка — на главную">
+        <span class="wordmark__name">ПАРК<br>НАТАЛКА</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__label">Меню</span>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a class="reveal reveal--nav-1" href="index.html#top">Главная</a>
+        <a class="reveal reveal--nav-2" href="park.html">О парке</a>
+        <a class="reveal reveal--nav-2" href="tickets.html">Билеты</a>
+        <a class="reveal reveal--nav-3" href="#builder" aria-current="page">Конструктор дня</a>
+        <a class="nav-cta reveal reveal--nav-cta" href="#builder">
+          Собрать план
+          <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="planner-intro" aria-labelledby="planner-title">
+        <div class="planner-intro__orbit planner-intro__orbit--one" aria-hidden="true"></div>
+        <div class="planner-intro__orbit planner-intro__orbit--two" aria-hidden="true"></div>
+        <div class="planner-intro__content">
+          <p class="eyebrow reveal reveal--eyebrow">ДЕНЬ, СОБРАННЫЙ ПОД ВАС</p>
+          <h1 class="reveal reveal--title-1" id="planner-title">Твой день<br><em>в парке.</em></h1>
+          <p class="planner-intro__lead reveal reveal--lead">Расскажите, с кем едете и сколько времени у вас есть. Конструктор предложит маршрут с подходящим темпом и паузами.</p>
+          <a class="button button--solid reveal reveal--action" href="#builder">
+            <span class="button__fill" aria-hidden="true"></span>
+            <span class="button__label">Настроить день</span>
+            <svg class="button__icon" aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
+          </a>
+        </div>
+        <div class="planner-intro__stamp reveal reveal--photo" aria-hidden="true"><span>24</span><small>аттракциона<br>в демо-каталоге</small></div>
+      </section>
+
+      <section class="day-builder section-pad" id="builder" aria-labelledby="builder-title">
+        <div class="day-builder__heading reveal reveal--gallery-title">
+          <div>
+            <p class="eyebrow">ВАША КОМПАНИЯ / ВАШ РИТМ</p>
+            <h2 id="builder-title">Соберите<br><em>свой маршрут.</em></h2>
+          </div>
+          <p>План учитывает возраст самого младшего гостя, размер группы, время в парке и выбранный уровень экстрима.</p>
+        </div>
+
+        <div class="planner-layout">
+          <form class="planner-controls reveal reveal--gallery-1" data-day-planner>
+            <div class="planner-controls__section">
+              <div class="planner-controls__section-title">
+                <span class="planner-step">01</span>
+                <div><h3>С кем вы едете?</h3><p>Возраст каждого гостя поможет подобрать общие остановки.</p></div>
+              </div>
+              <div class="planner-field planner-field--compact">
+                <label for="people-count">Количество гостей</label>
+                <select id="people-count" name="people-count">
+                  <option value="1">1 человек</option><option value="2" selected>2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option><option value="5">5 человек</option><option value="6">6 человек</option><option value="7">7 человек</option><option value="8">8 человек</option><option value="9">9 человек</option><option value="10">10 человек</option><option value="11">11 человек</option><option value="12">12 человек</option>
+                </select>
+                <span class="field-help">До 12 гостей в демо-плане.</span>
+              </div>
+              <div class="planner-ages" id="guest-ages" aria-live="polite" aria-label="Возраст гостей"></div>
+            </div>
+
+            <div class="planner-controls__section planner-controls__section--preferences">
+              <div class="planner-controls__section-title">
+                <span class="planner-step">02</span>
+                <div><h3>Как пройдёт день?</h3><p>Оценка времени маршрута условная.</p></div>
+              </div>
+              <div class="planner-preferences">
+                <div class="planner-field">
+                  <label for="visit-length">Длительность визита</label>
+                  <select id="visit-length" name="visit-length">
+                    <option value="2">Около 2 часов</option>
+                    <option value="4" selected>Около 4 часов</option>
+                    <option value="6">Почти весь день · 6 часов</option>
+                  </select>
+                </div>
+                <div class="planner-field">
+                  <label for="start-time">Начало маршрута</label>
+                  <input id="start-time" name="start-time" type="time" value="11:00">
+                </div>
+                <fieldset class="planner-field planner-field--full planner-thrill">
+                  <legend>Уровень экстрима</legend>
+                  <div class="planner-thrill__choices">
+                    <label><input type="radio" name="thrill" value="1"><span>Спокойно</span></label>
+                    <label><input type="radio" name="thrill" value="2" checked><span>Баланс</span></label>
+                    <label><input type="radio" name="thrill" value="3"><span>Побольше адреналина</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="planner-field planner-field--full planner-breaks">
+                  <legend>Добавить паузы</legend>
+                  <div class="planner-breaks__choices">
+                    <label><input type="checkbox" name="meal-break" value="1" checked><span><strong>Перерыв на еду</strong><small>40 минут</small></span></label>
+                    <label><input type="checkbox" name="rest-break" value="1" checked><span><strong>Отдых</strong><small>20 минут</small></span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <p class="planner-controls__hint">Для групп больше 4 человек к остановкам добавляется примерное время на сбор и посадку.</p>
+            <button class="button button--solid planner-generate" type="submit">
+              <span class="button__fill" aria-hidden="true"></span>
+              <span class="button__label">Собрать мой день</span>
+              <svg class="button__icon" aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M4 10h11M10 4l6 6-6 6" /></svg>
+            </button>
+          </form>
+
+          <aside class="planner-overview reveal reveal--gallery-2" aria-labelledby="overview-title">
+            <p class="planner-overview__eyebrow">ПЛАН НА ДЕНЬ</p>
+            <h3 id="overview-title">Ваш ритм</h3>
+            <p class="planner-overview__group" data-group-summary>2 гостя · возраста 18 и 10 лет</p>
+            <div class="planner-overview__stats">
+              <div><span>В маршруте</span><strong data-overview-rides>0 остановок</strong></div>
+              <div><span>Занято времени</span><strong data-overview-time>0 мин</strong></div>
+              <div><span>Доступно</span><strong data-overview-budget>180 мин</strong></div>
+            </div>
+            <p class="planner-overview__note" data-plan-message aria-live="polite">Настройте параметры и соберите маршрут.</p>
+          </aside>
+        </div>
+        <noscript><p class="planner-noscript">Для персонального расчёта и построения маршрута включите JavaScript в браузере.</p></noscript>
+
+        <section class="planner-result" aria-labelledby="result-title">
+          <div class="planner-result__heading">
+            <div><p class="eyebrow">ПО ПОРЯДКУ</p><h3 id="result-title">Маршрут дня</h3></div>
+            <button class="planner-print" type="button" data-print-plan disabled>
+              <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="M6 7V3h8v4M5 14H3V8h14v6h-2M6 11h8v6H6zM14 9h1" /></svg>
+              Распечатать / PDF
+            </button>
+          </div>
+          <p class="planner-result__empty" data-plan-empty>Ваш маршрут появится здесь после сборки.</p>
+          <ol class="planner-timeline" data-itinerary aria-label="Порядок остановок в плане дня" hidden></ol>
+        </section>
+      </section>
+
+      <section class="ride-catalog section-pad" id="ride-catalog" aria-labelledby="catalog-title">
+        <div class="ride-catalog__heading reveal reveal--gallery-title">
+          <div><p class="eyebrow">ВЫБИРАЙТЕ САМИ</p><h2 id="catalog-title">24 идеи<br><em>для маршрута.</em></h2></div>
+          <p>После автосборки добавляйте и убирайте остановки, меняйте их порядок. Каталог придуман для демонстрации конструктора.</p>
+        </div>
+        <p class="ride-catalog__notice">Названия, возрастные рекомендации и время придуманы. Они не описывают реальные аттракционы или правила парка Наталка. Перед настоящим визитом уточняйте доступность и ограничения у организаторов.</p>
+        <div class="ride-catalog__grid" data-ride-catalog aria-live="polite"></div>
+      </section>
+
+      <section class="planner-route section-pad" aria-label="Адрес парка">
+        <p>Парк Наталка · Киев, Оболонская набережная, 9</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Park%20Natalka%2C%20Obolonska%20Naberezhna%2C%209%2C%20Kyiv%2C%20Ukraine" target="_blank" rel="noopener noreferrer">Как добраться <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark wordmark--footer" href="index.html#top" aria-label="На главную">
+        <span class="wordmark__name">ПАРК<br>НАТАЛКА</span>
+      </a>
+      <p>Демонстрационный план дня.</p>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="park.html">О парке</a>
+        <a href="tickets.html">Билеты</a>
+        <a class="footer-top" href="#builder">К плану</a>
+      </nav>
+    </footer>
+  </body>
+</html>
